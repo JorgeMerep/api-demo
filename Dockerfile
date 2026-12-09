@@ -1,9 +1,9 @@
 # PRUEBA GATEKEEPER: imagen base obsoleta para validar el bloqueo de Trivy.
-# Se fija Alpine 3.12 para reproducir un entorno legado con vulnerabilidades conocidas.
-# Esta versión es temporal y debe restaurarse a Node 24 después de la demostración.
+# Esta versión temporal utiliza Node.js 14 sobre Debian Buster (EOL).
+# Restaurar Node 24 después de completar la demostración.
 
 # ETAPA 1: Builder
-FROM node:14.21.3-alpine3.12 AS builder
+FROM node:14-buster-slim AS builder
 WORKDIR /app
 
 COPY package*.json ./
@@ -12,7 +12,7 @@ RUN npm install --only=production
 COPY index.js ./index.js
 
 # ETAPA 2: Runtime productivo
-FROM node:14.21.3-alpine3.12 AS runtime
+FROM node:14-buster-slim AS runtime
 WORKDIR /app
 
 ENV NODE_ENV=production
