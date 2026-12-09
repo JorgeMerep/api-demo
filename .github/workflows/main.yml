@@ -7,6 +7,12 @@ on:
   pull_request:
     branches: ["main"]
 
+# Permisos que el workflow central necesita para publicar en GHCR y solicitar OIDC
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
 # Regla de concurrencia para cancelar ejecuciones obsoletas en la misma rama
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
