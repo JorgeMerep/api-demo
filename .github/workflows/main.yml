@@ -1,0 +1,29 @@
+name: 'CI/CD Pipeline Microservicio'
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+# Regla de concurrencia para cancelar ejecuciones obsoletas en la misma rama
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  invocar-ci-central:
+    # Llama directamente al workflow reutilizable de tu repositorio central
+    uses: JorgeMerep/ci-central/.github/workflows/ci-reusable.yml@main
+    with:
+      image-name: 'api-demo'
+      node-version: '20'
+
+  # Bonus Track: Despliegue con aprobación manual (Gatekeeper)
+  despliegue-simulado:
+    needs: invocar-ci-central
+    runs-on: ubuntu-latest
+    environment: produccion # Requiere aprobación manual en los ajustes del repositorio
+    steps:
+      - name: Confirmar Despliegue
+        run: echo "Iniciando despliegue hacia Producción."
