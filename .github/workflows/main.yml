@@ -24,7 +24,7 @@ jobs:
     uses: JorgeMerep/ci-central/.github/workflows/ci-reusable.yml@main
     with:
       image-name: 'api-demo'
-      node-version: '20'
+      node-version: '24'
 
   # Bonus Track: Despliegue con aprobación manual (Gatekeeper)
   despliegue-simulado:
