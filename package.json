@@ -1,0 +1,12 @@
+{
+  "name": "api-demo",
+  "version": "1.0.0",
+  "description": "Microservicio consumidor para arquitectura CI centralizada",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
